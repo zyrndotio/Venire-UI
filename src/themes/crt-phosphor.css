@@ -1,0 +1,44 @@
+/* Amber by default. Add data-vn-crt="green" for green phosphor. */
+[data-vn-theme='crt-phosphor'] {
+  --vn-bg: #050403;
+  --vn-phosphor: #ffb52e;
+  --vn-surface: #100c06;
+  --vn-ink: var(--vn-phosphor);
+  --vn-ink-soft: color-mix(in srgb, var(--vn-phosphor) 70%, #000);
+  --vn-accent: var(--vn-phosphor);
+  --vn-accent-2: color-mix(in srgb, var(--vn-phosphor) 55%, #000);
+  --vn-link: var(--vn-phosphor);
+  --vn-border-color: var(--vn-phosphor);
+  --vn-border-width: 1px;
+  --vn-border-style: solid;
+  --vn-radius: 8px;
+  --vn-shadow: 0 0 10px color-mix(in srgb, var(--vn-phosphor) 45%, transparent);
+  --vn-note-bg: #241a08;
+  --vn-note-ink: var(--vn-phosphor);
+  --vn-tape: color-mix(in srgb, var(--vn-phosphor) 30%, transparent);
+  --vn-title-bg: var(--vn-phosphor);
+  --vn-title-ink: #100c06;
+  position: relative;
+  color: var(--vn-ink);
+  background: radial-gradient(ellipse at center, #15100a, var(--vn-bg) 75%);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--vn-phosphor) 70%, transparent);
+}
+[data-vn-theme='crt-phosphor'][data-vn-crt='green'] { --vn-phosphor: #4dff88; }
+/* scanlines and curved bezel */
+[data-vn-theme='crt-phosphor']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.28) 2px 3px);
+  border: 8px solid #24211c;
+  border-radius: 30px;
+  box-shadow: 0 0 0 40px #24211c, inset 0 0 90px rgb(0 0 0 / 0.85);
+}
+:root[data-vn-theme='crt-phosphor']::after { position: fixed; }
+:where([data-vn-theme='crt-phosphor']:not(:root)) { overflow: clip; }
+[data-vn-theme='crt-phosphor'] :is(.vn-polaroid, .vn-entry) { background: var(--vn-surface); color: var(--vn-ink); border-color: var(--vn-phosphor); }
+[data-vn-theme='crt-phosphor'] :is(.vn-sticker:not(.vn-sticker--cut), .vn-window__bar) { color: #100c06; text-shadow: none; }
+[data-vn-theme='crt-phosphor'] .vn-sticker:not(.vn-sticker--cut) { border-color: #100c06; }
+[data-vn-theme='crt-phosphor'] .vn-polaroid > :is(img, .vn-polaroid__photo) { filter: grayscale(1) sepia(1) contrast(1.1); }

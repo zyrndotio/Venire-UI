@@ -1,0 +1,26 @@
+.vn-polaroid {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 220px;
+  margin: 0;
+  padding: 12px 12px 8px;
+  background: #fffdf8;
+  color: #26222c;
+  border: var(--vn-border-width) var(--vn-border-style) var(--vn-border-color);
+  box-shadow: var(--vn-shadow);
+  rotate: var(--vn-tilt);
+}
+.vn-polaroid > img, .vn-polaroid__photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.vn-polaroid__caption { display: block; padding-top: 6px; min-height: 2em; text-align: center; font: 700 1.5rem/1.1 var(--vn-font-hand); }
+.vn-polaroid::before, .vn-polaroid::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 64px;
+  height: 22px;
+  background: var(--vn-tape);
+  pointer-events: none;
+}
+.vn-polaroid::before { left: -20px; transform: rotate(-42deg); }
+.vn-polaroid::after { right: -20px; transform: rotate(42deg); }

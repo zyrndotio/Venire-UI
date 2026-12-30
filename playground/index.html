@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-vn-theme="zine-cutout">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>venire-ui playground</title>
+  <style>
+    html { min-height: 100%; }
+    body { overflow-x: clip; margin: 0; padding: clamp(16px, 4vw, 48px); }
+    .vn-demo-panel { background: var(--vn-surface); color: var(--vn-ink); padding: 16px; margin-bottom: 32px; max-width: 1000px;
+      border: var(--vn-border-width) var(--vn-border-style) var(--vn-border-color); box-shadow: var(--vn-shadow); }
+    .vn-demo-row { margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .vn-demo-desk { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; margin: 40px 0 64px; }
+    .vn-demo-photo { background: linear-gradient(#7fc8f8 55%, #ffd6a5 55% 68%, #3f9b72 68%); }
+    .vn-demo-target { margin: 24px 16px; }
+    .vn-demo-panel pre { overflow-x: auto; font: 0.8rem var(--vn-font-mono); }
+  </style>
+</head>
+<body class="vn-root">
+  <header class="vn-demo-panel">
+    <h1>venire-ui</h1>
+    <p>Paper, tape and pixels. Drag the stickers and window title bars, or focus one and use the arrow keys.</p>
+    <div class="vn-demo-row" id="themes" role="group" aria-label="Theme"></div>
+    <div class="vn-demo-row">
+      <label><input id="sound" type="checkbox" role="switch" /> Tactile Sound FX</label>
+      <label><input id="green" type="checkbox" /> Green phosphor (CRT theme)</label>
+    </div>
+  </header>
+
+  <main>
+    <div class="vn-demo-desk">
+      <figure class="vn-polaroid" data-snippet="Polaroid">
+        <div class="vn-polaroid__photo vn-demo-photo" role="img" aria-label="Painted landscape"></div>
+        <figcaption class="vn-polaroid__caption">summer, probably</figcaption>
+      </figure>
+      <div class="vn-note" data-snippet="Sticky note">remember to update the guestbook!!</div>
+      <div class="vn-note vn-note--pinned" data-snippet="Pinned note">mixtape side B:<br />all the slow ones</div>
+      <section class="vn-window" data-snippet="Window" aria-label="guestbook.exe">
+        <div class="vn-window__bar">
+          <span class="vn-window__title">guestbook.exe</span>
+          <span class="vn-window__controls">
+            <button class="vn-window__btn" data-vn-action="min" aria-label="Minimize">_</button>
+            <button class="vn-window__btn" data-vn-action="max" aria-label="Maximize">□</button>
+            <button class="vn-window__btn" data-vn-action="close" aria-label="Close">×</button>
+          </span>
+        </div>
+        <div class="vn-window__body">
+          <div class="vn-anim-marquee"><span>welcome to my corner of the internet ★ sign the guestbook ★</span></div>
+          <p><a href="#themes">visit my webring</a> <span class="vn-anim-blink">NEW!</span></p>
+        </div>
+      </section>
+      <span class="vn-sticker" data-snippet="Sticker">100% HANDMADE</span>
+      <span class="vn-sticker">★ COOL SITE</span>
+    </div>
+
+    <div class="vn-demo-desk">
+      <section class="vn-player" data-snippet="Cassette player" aria-label="Cassette player">
+        <div class="vn-player__deck" aria-hidden="true"><span class="vn-player__reel"></span><span class="vn-player__reel"></span></div>
+        <div class="vn-player__lcd"><span>01. dial-up lullaby</span></div>
+        <div class="vn-player__controls">
+          <button type="button" class="vn-player__btn" data-track="-1" aria-label="Previous track">|◀</button>
+          <button type="button" class="vn-player__btn" data-play aria-label="Play" aria-pressed="false">▶</button>
+          <button type="button" class="vn-player__btn" data-track="1" aria-label="Next track">▶|</button>
+        </div>
+      </section>
+      <div>
+        <div class="vn-demo-row">
+          <a class="vn-badge vn-badge--bevel vn-badge--marquee" data-snippet="Badge" href="#themes"><span>SIGN MY GB</span></a>
+          <span class="vn-badge vn-badge--double vn-badge--blink"><span>NEW STUFF</span></span>
+          <span class="vn-badge vn-badge--candy"><span>ZINE ON</span></span>
+        </div>
+        <p>Visitors</p>
+        <div class="vn-counter" id="led"></div>
+        <div class="vn-counter vn-counter--odometer" id="odo"></div>
+      </div>
+      <form class="vn-guestbook" id="guestbook">
+        <label class="vn-guestbook__field">Name <input name="who" required maxlength="40" /></label>
+        <label class="vn-guestbook__field">Mood <select name="mood"><option>cozy</option><option>hyper</option><option>sleepy</option></select></label>
+        <label class="vn-guestbook__field">Message <textarea name="message" required maxlength="280"></textarea></label>
+        <button class="vn-button">Sign guestbook</button>
+      </form>
+      <div id="entries" aria-live="polite" style="display:grid;gap:12px">
+        <article class="vn-entry" data-snippet="Guestbook entry">
+          <span class="vn-entry__stamp">29 DEC</span>
+          <span class="vn-entry__name">pixel_pal</span><span class="vn-entry__mood">cozy</span>
+          <p class="vn-entry__message">love the page!! adding you to my links</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="vn-demo-panel" aria-labelledby="lab">
+      <h2 id="lab">Animation lab</h2>
+      <div class="vn-demo-row" id="anims"></div>
+      <div class="vn-demo-row">
+        <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1" /></label>
+        <label>Tilt <input id="tilt" type="range" min="-20" max="20" value="0" /></label>
+        <button class="vn-button" id="scatter">Scatter the desk</button>
+        <button class="vn-button" id="restore">Reopen window</button>
+      </div>
+      <div class="vn-demo-target"><span class="vn-sticker" id="target">TEST ME</span></div>
+    </section>
+
+    <section class="vn-demo-panel" aria-labelledby="snips">
+      <h2 id="snips">Copy HTML</h2>
+      <div class="vn-demo-row" id="snippets"></div>
+      <pre id="code" tabindex="0">Pick a component to copy its markup.</pre>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

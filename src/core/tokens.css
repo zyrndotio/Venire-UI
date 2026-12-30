@@ -1,0 +1,22 @@
+/* --vn-tilt does not inherit, so a tilted window never tilts its own contents. */
+@property --vn-tilt { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:where(:root) {
+  --vn-bg: #f3f1ea;
+  --vn-surface: #fffefa;
+  --vn-ink: #1d1b22;
+  --vn-ink-soft: #55505f;
+  --vn-accent: #d6246e;
+  --vn-accent-2: #1f5fd1;
+  --vn-link: #1f5fd1;
+  --vn-border-color: #1d1b22;
+  --vn-border-width: 2px;
+  --vn-border-style: solid;
+  --vn-radius: 2px;
+  --vn-shadow: 4px 4px 0 rgb(29 27 34 / 0.85);
+  --vn-note-bg: #ffe66b;
+  --vn-note-ink: #1d1b22;
+  --vn-tape: rgb(240 222 150 / 0.65);
+  --vn-title-bg: #1f5fd1;
+  --vn-title-ink: #fff;
+}

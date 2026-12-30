@@ -1,0 +1,42 @@
+.vn-note {
+  --vn-fold: 24px;
+  position: relative;
+  box-sizing: border-box;
+  width: 220px;
+  min-height: 180px;
+  padding: 30px 18px 22px;
+  color: var(--vn-note-ink);
+  font: 500 1.45rem/1.2 var(--vn-font-hand);
+  /* transparent bottom-right corner makes room for the fold */
+  background: linear-gradient(315deg, transparent var(--vn-fold), var(--vn-note-bg) 0);
+  filter: drop-shadow(3px 4px 0 rgb(0 0 0 / 0.25));
+  rotate: var(--vn-tilt);
+}
+.vn-note::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--vn-fold) * 1.414);
+  height: calc(var(--vn-fold) * 1.414);
+  background: linear-gradient(315deg, transparent 50%, color-mix(in srgb, var(--vn-note-bg), #000 18%) 0);
+}
+.vn-note::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: calc(50% - 40px);
+  width: 80px;
+  height: 22px;
+  background: var(--vn-tape);
+  transform: rotate(-3deg);
+}
+.vn-note--pinned::before {
+  top: 6px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd0d0, #d92d3c 40%, #86121f);
+  box-shadow: 2px 3px 0 rgb(0 0 0 / 0.3);
+}

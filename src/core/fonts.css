@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&family=VT323&display=swap');
+
+:root {
+  --vn-font-display: 'Silkscreen', 'Courier New', monospace;
+  --vn-font-hand: 'Caveat', 'Patrick Hand', 'Comic Sans MS', cursive;
+  --vn-font-mono: 'Space Mono', 'VT323', ui-monospace, monospace;
+}

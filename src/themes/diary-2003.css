@@ -1,0 +1,27 @@
+[data-vn-theme='diary-2003'] {
+  --vn-bg: #fdfcf6;
+  --vn-surface: #fff;
+  --vn-ink: #262a63;
+  --vn-ink-soft: #5b5f92;
+  --vn-accent: #d42a86;
+  --vn-accent-2: #0a8f8a;
+  --vn-link: #7a2fc4;
+  --vn-border-color: #5b5f92;
+  --vn-border-width: 4px;
+  --vn-border-style: double;
+  --vn-radius: 10px 3px 12px 4px;
+  --vn-shadow: 2px 3px 10px rgb(38 42 99 / 0.2);
+  --vn-note-bg: #ffc9e3;
+  --vn-note-ink: #262a63;
+  --vn-tape: repeating-linear-gradient(45deg, rgb(122 214 205 / 0.8) 0 6px, rgb(255 255 255 / 0.75) 6px 11px);
+  --vn-title-bg: repeating-linear-gradient(90deg, #7a2fc4 0 14px, #8b41d4 14px 28px);
+  --vn-title-ink: #fff;
+  color: var(--vn-ink);
+  /* margin rule + ruled notebook lines */
+  background:
+    linear-gradient(90deg, transparent 46px, #ee8fa3 46px 48px, transparent 48px),
+    repeating-linear-gradient(transparent 0 27px, #b9d4ee 27px 28px),
+    var(--vn-bg);
+}
+:where([data-vn-theme='diary-2003']) :where(.vn-polaroid, .vn-note):where(:nth-of-type(odd)) { --vn-tilt: -2deg; }
+:where([data-vn-theme='diary-2003']) :where(.vn-polaroid, .vn-note):where(:nth-of-type(even)) { --vn-tilt: 1.5deg; }

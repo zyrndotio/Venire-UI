@@ -1,0 +1,26 @@
+[data-vn-theme='zine-cutout'] {
+  --vn-bg: #e9552f;
+  --vn-surface: #fbf7ee;
+  --vn-ink: #141213;
+  --vn-ink-soft: #453e40;
+  --vn-accent: #1747c9;
+  --vn-accent-2: #ffd21f;
+  --vn-link: #1747c9;
+  --vn-border-color: #141213;
+  --vn-border-width: 2px;
+  --vn-border-style: dashed;
+  --vn-radius: 0;
+  --vn-shadow: 7px 7px 0 #141213;
+  --vn-note-bg: #ffd21f;
+  --vn-note-ink: #141213;
+  --vn-tape: rgb(235 228 205 / 0.75);
+  --vn-title-bg: #141213;
+  --vn-title-ink: #fbf7ee;
+  color: var(--vn-ink);
+  /* halftone dots over construction-paper grain */
+  background:
+    radial-gradient(rgb(20 18 19 / 0.28) 1.6px, transparent 2px) 0 0 / 11px 11px,
+    repeating-linear-gradient(97deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 4px),
+    var(--vn-bg);
+}
+[data-vn-theme='zine-cutout'] .vn-window { outline: 2px solid #141213; outline-offset: -8px; padding: 9px; }

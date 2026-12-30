@@ -1,0 +1,37 @@
+[data-vn-theme='web-shrine'] {
+  --vn-bg: #120a3a;
+  --vn-surface: #2b1d6b;
+  --vn-ink: #f1ecff;
+  --vn-ink-soft: #b9aee8;
+  --vn-accent: #d6189a;
+  --vn-accent-2: #3df5ff;
+  --vn-link: #5dff8f;
+  --vn-border-color: #8f7be8;
+  --vn-border-width: 4px;
+  --vn-border-style: outset;
+  --vn-radius: 0;
+  --vn-shadow: 0 0 0 1px #000, 0 0 18px rgb(255 63 200 / 0.55);
+  --vn-note-bg: #b7fff2;
+  --vn-note-ink: #170d45;
+  --vn-tape: rgb(255 120 220 / 0.55);
+  --vn-title-bg: linear-gradient(90deg, #c4128f, #3a21b5);
+  --vn-title-ink: #fff;
+  color: var(--vn-ink);
+  /* stars, then a perspective-free grid */
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff 60%, transparent) 0 0 / 97px 113px,
+    radial-gradient(1.5px 1.5px at 70% 65%, #3df5ff 60%, transparent) 0 0 / 151px 131px,
+    radial-gradient(1px 1px at 45% 80%, #ffd6f4 60%, transparent) 0 0 / 73px 89px,
+    linear-gradient(rgb(143 123 232 / 0.16) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, rgb(143 123 232 / 0.16) 1px, transparent 1px) 0 0 / 34px 34px,
+    var(--vn-bg);
+}
+[data-vn-theme='web-shrine'] a { color: var(--vn-link); text-shadow: 0 0 6px currentColor; }
+[data-vn-theme='web-shrine'] .vn-window__body { background: repeating-linear-gradient(rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px); }
+[data-vn-theme='web-shrine'] .vn-button {
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(#ff9ae2 0, #e0269f 48%, #a80f74 52%, #d7269a 100%);
+  text-shadow: 0 1px 1px #000;
+}
+[data-vn-theme='web-shrine'] .vn-button[aria-pressed='true'] { background: linear-gradient(#a5fbff 0, #16b7cc 48%, #08768d 52%, #12a2ba 100%); }

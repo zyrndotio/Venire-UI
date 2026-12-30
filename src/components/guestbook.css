@@ -1,0 +1,9 @@
+.vn-guestbook { display: grid; gap: 10px; box-sizing: border-box; width: 100%; max-width: 420px; padding: 16px; background: var(--vn-surface); color: var(--vn-ink); border: var(--vn-border-width) var(--vn-border-style) var(--vn-border-color); box-shadow: var(--vn-shadow); }
+.vn-guestbook__field { display: grid; gap: 3px; font: 700 0.8rem var(--vn-font-mono); }
+.vn-guestbook__field > :is(input, select, textarea) { box-sizing: border-box; width: 100%; padding: 6px 8px; font: 500 1.3rem var(--vn-font-hand); color: #222038; background: #fffef8; border: 2px inset #c9c5d6; }
+.vn-guestbook__field > textarea { min-height: 84px; resize: vertical; line-height: 26px; background: repeating-linear-gradient(transparent 0 25px, #b9d4ee 25px 26px) local, #fffef8; }
+.vn-entry { position: relative; box-sizing: border-box; width: 100%; max-width: 420px; margin: 0; padding: 14px 16px; background: #fffdf5; color: #262438; border: 1px solid #c9c0a8; box-shadow: 2px 3px 0 rgb(0 0 0 / 0.2); rotate: var(--vn-tilt); }
+.vn-entry__stamp { float: right; margin: 0 0 6px 10px; padding: 2px 6px; font: 0.65rem var(--vn-font-display); color: #b3202e; border: 3px double currentColor; rotate: 6deg; }
+.vn-entry__name { font: 700 0.8rem var(--vn-font-display); }
+.vn-entry__mood { display: inline-block; margin-left: 8px; padding: 1px 8px; font: 0.7rem var(--vn-font-mono); background: var(--vn-note-bg); color: var(--vn-note-ink); border: 1px solid currentColor; border-radius: 99px; }
+.vn-entry__message { clear: both; margin: 8px 0 0; font: 500 1.5rem/1.15 var(--vn-font-hand); overflow-wrap: anywhere; white-space: pre-wrap; }

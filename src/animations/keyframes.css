@@ -1,0 +1,27 @@
+@keyframes vn-peel {
+  0%, 100% { transform: perspective(500px) rotate3d(1, -1, 0, 0deg); }
+  50% { transform: perspective(500px) rotate3d(1, -1, 0, 38deg) translateY(-8px); }
+}
+@keyframes vn-wiggle {
+  0% { transform: rotate(-3deg) translate(0, 0); }
+  25% { transform: rotate(2deg) translate(1px, -1px); }
+  50% { transform: rotate(-1deg) translate(-1px, 1px); }
+  75% { transform: rotate(3deg) translate(1px, 0); }
+  100% { transform: rotate(-3deg) translate(0, 0); }
+}
+@keyframes vn-stamp {
+  0% { transform: scale(2.2); opacity: 0; }
+  55% { transform: scale(0.88); opacity: 1; }
+  75% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes vn-boing {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.25, 0.75); }
+  45% { transform: scale(0.8, 1.2) translateY(-10px); }
+  65% { transform: scale(1.1, 0.92); }
+  80% { transform: scale(0.96, 1.04); }
+}
+@keyframes vn-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes vn-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes vn-spin { to { transform: rotate(360deg); } }

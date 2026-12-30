@@ -1,0 +1,46 @@
+/* Seven segments drawn as background layers: a b c d e f g, clockwise from the top, then the middle. */
+.vn-counter {
+  --vn-led: #ff4a3d;
+  --vn-led-off: rgb(255 74 61 / 0.13);
+  display: inline-flex;
+  gap: 4px;
+  padding: 7px;
+  background: #140c0c;
+  border: 4px ridge #b8b4c4;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 8px #000, var(--vn-shadow);
+}
+.vn-counter__digit {
+  --vn-seg-a: var(--vn-led-off); --vn-seg-b: var(--vn-led-off); --vn-seg-c: var(--vn-led-off); --vn-seg-d: var(--vn-led-off);
+  --vn-seg-e: var(--vn-led-off); --vn-seg-f: var(--vn-led-off); --vn-seg-g: var(--vn-led-off);
+  width: 18px;
+  height: 32px;
+  background:
+    linear-gradient(var(--vn-seg-a) 0 0) 3px 0 / 12px 3px,
+    linear-gradient(var(--vn-seg-b) 0 0) 15px 3px / 3px 11px,
+    linear-gradient(var(--vn-seg-c) 0 0) 15px 18px / 3px 11px,
+    linear-gradient(var(--vn-seg-d) 0 0) 3px 29px / 12px 3px,
+    linear-gradient(var(--vn-seg-e) 0 0) 0 18px / 3px 11px,
+    linear-gradient(var(--vn-seg-f) 0 0) 0 3px / 3px 11px,
+    linear-gradient(var(--vn-seg-g) 0 0) 3px 14.5px / 12px 3px;
+  background-repeat: no-repeat;
+}
+.vn-counter--odometer { gap: 2px; }
+.vn-counter--odometer .vn-counter__digit {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#000, #444 50%, #000);
+  color: #fff;
+  font: 700 20px var(--vn-font-mono);
+}
+.vn-counter--odometer .vn-counter__digit::after { content: attr(data-vn-digit); }
+.vn-counter__digit[data-vn-digit='0'] { --vn-seg-a: var(--vn-led); --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-e: var(--vn-led); --vn-seg-f: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='1'] { --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='2'] { --vn-seg-a: var(--vn-led); --vn-seg-b: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-e: var(--vn-led); --vn-seg-g: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='3'] { --vn-seg-a: var(--vn-led); --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-g: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='4'] { --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-f: var(--vn-led); --vn-seg-g: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='5'] { --vn-seg-a: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-f: var(--vn-led); --vn-seg-g: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='6'] { --vn-seg-a: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-e: var(--vn-led); --vn-seg-f: var(--vn-led); --vn-seg-g: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='7'] { --vn-seg-a: var(--vn-led); --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='8'] { --vn-seg-a: var(--vn-led); --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-e: var(--vn-led); --vn-seg-f: var(--vn-led); --vn-seg-g: var(--vn-led); }
+.vn-counter__digit[data-vn-digit='9'] { --vn-seg-a: var(--vn-led); --vn-seg-b: var(--vn-led); --vn-seg-c: var(--vn-led); --vn-seg-d: var(--vn-led); --vn-seg-f: var(--vn-led); --vn-seg-g: var(--vn-led); }

@@ -1,0 +1,28 @@
+[data-vn-theme='sticker-bomb'] {
+  --vn-bg: #00c2d1;
+  --vn-surface: #fff;
+  --vn-ink: #17103a;
+  --vn-ink-soft: #49416e;
+  --vn-accent: #e5007d;
+  --vn-accent-2: #6a1fe0;
+  --vn-link: #6a1fe0;
+  --vn-border-color: #fff;
+  --vn-border-width: 6px;
+  --vn-border-style: solid;
+  --vn-radius: 18px;
+  --vn-shadow: 0 0 0 2px #17103a, 5px 7px 0 2px #e5007d, 9px 13px 0 2px rgb(23 16 58 / 0.35);
+  --vn-note-bg: #d8ff2f;
+  --vn-note-ink: #17103a;
+  --vn-tape: rgb(255 255 255 / 0.6);
+  --vn-title-bg: linear-gradient(#ff6fbd, #e5007d 55%, #c4006b);
+  --vn-title-ink: #fff;
+  color: var(--vn-ink);
+  background:
+    radial-gradient(circle, #ffe14a 0 18px, transparent 19px) 0 0 / 130px 130px,
+    radial-gradient(circle, #ff5da8 0 26px, transparent 27px) 65px 65px / 130px 130px,
+    var(--vn-bg);
+}
+[data-vn-theme='sticker-bomb'] :is(.vn-sticker, .vn-button, .vn-window__bar, .vn-badge--candy) { position: relative; }
+/* glossy top-edge highlight */
+[data-vn-theme='sticker-bomb'] :is(.vn-sticker, .vn-button, .vn-window__bar)::after { content: ''; position: absolute; inset: 1px 10% auto; height: 40%; border-radius: 99px; background: linear-gradient(rgb(255 255 255 / 0.65), transparent); pointer-events: none; }
+[data-vn-theme='sticker-bomb'] .vn-button { border-width: 3px; box-shadow: 0 0 0 2px #17103a, 3px 4px 0 2px #6a1fe0; }

@@ -1,0 +1,22 @@
+/* Opt in by adding .vn-root to a container or <body>. */
+.vn-root { font-family: var(--vn-font-mono); color: var(--vn-ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.vn-root *, .vn-root *::before, .vn-root *::after { box-sizing: border-box; }
+:where(.vn-root) :where(h1, h2, h3, p, figure) { margin: 0 0 0.6em; }
+:where(.vn-root) :where(h1, h2, h3) { font-family: var(--vn-font-display); line-height: 1.2; text-wrap: balance; }
+:where(.vn-root) :where(img) { display: block; max-width: 100%; }
+:where(.vn-root) :where(a) { color: var(--vn-link); }
+:where(.vn-root) :where(button, input, select) { font: inherit; color: inherit; }
+.vn-root :focus-visible { outline: 3px dashed var(--vn-accent); outline-offset: 3px; }
+
+.vn-button {
+  font: 700 0.85rem var(--vn-font-mono);
+  padding: 0.45em 0.9em;
+  color: var(--vn-ink);
+  background: var(--vn-surface);
+  border: var(--vn-border-width) var(--vn-border-style) var(--vn-border-color);
+  border-radius: var(--vn-radius);
+  box-shadow: var(--vn-shadow);
+  cursor: pointer;
+}
+.vn-button:active { translate: 2px 2px; box-shadow: none; }
+.vn-button[aria-pressed='true'] { background: var(--vn-note-bg); color: var(--vn-note-ink); }
