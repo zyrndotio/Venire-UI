@@ -1,4 +1,4 @@
-# venire-ui ✂️📼⭐
+# venire-ui
 
 **Tape it down. Stick it on. Sign the guestbook.**
 
