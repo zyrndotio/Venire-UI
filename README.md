@@ -316,4 +316,4 @@ React 18+ or Svelte 5+.
 
 ## License
 
-MIT. Go make something sparkly. ✨
+MIT. Go make something interesting.
